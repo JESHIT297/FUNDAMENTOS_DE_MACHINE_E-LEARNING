@@ -20,6 +20,7 @@ def get_nasa_data(api_key):
         response = requests.get(url)
         response.raise_for_status()
         data = response.json()
+        print(data)
 
         nombre_cometa = data['name']
         magnitud_absoluta = data['absolute_magnitude_h']
@@ -34,7 +35,7 @@ def get_nasa_data(api_key):
         print(f"Diámetro máximo estimado en kilómetros (KM): {diametro_km_max:.2f} km") 
         print(f"Diámetro máximo estimado en pies (FT): {diametro_ft_max:.2f} ft") 
 
-        # print(data)
+
     except requests.exceptions.RequestException as e:
         print(f"Request error: {e}")
 
